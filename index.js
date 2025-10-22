@@ -19,6 +19,14 @@ const tasksRouter = require("./routes/tasks")(db);
 app.use("/", tasksRouter);
 
 
-app.get("/health", (req, res) => res.send("API Running!"));
+// Health check endpoint
+app.get("/health", (req, res) => {
+  res.status(200).json({
+    status: "ok",
+    message: "API is running",
+    timestamp: new Date().toISOString(),
+  });
+});
+
 
 exports.api = functions.https.onRequest(app);
